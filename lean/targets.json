@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024924-4B9A-RealizingFiniteGroupsByDominationPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite group $\\Gamma$, does there exist a finite simple graph $G$ such that $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,X)$?",
+          "title": "The inverse Galois problem for domination polynomials",
+          "value": "The question asks whether the Galois groups of the splitting fields of whole domination polynomials over the rationals exhaust the finite groups. A group proved to have no such realization would give a negative answer."
+        },
+        "zh": {
+          "statement": "对每个有限群 $\\Gamma$，是否都存在有限简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是 $G$ 的整个支配多项式 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域。",
+          "title": "支配多项式的反伽罗瓦问题",
+          "value": "该问题询问整个支配多项式在有理数域上分裂所得的伽罗瓦群能否遍及所有有限群。若能证明某个有限群无法如此实现，即得到否定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 1, the question for a prescribed graph polynomial across pages 1 and 2 and its application to domination polynomials on page 3. The opening of Section 4 on page 9 defines the polynomial. Section 5 on page 15 discusses the question explicitly.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno pose the inverse Galois question for a prescribed graph polynomial and study its domination-polynomial instance. They credit Alikhani and Peng for the standard definition of the domination polynomial and use Oboudi’s real-rootedness conjecture to derive a conditional obstruction.",
+        "revision": "8b119a4647028cdc75063f98a6fe480dd79f7429",
+        "sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce"
+      },
+      "state": "preparing",
+      "target_digest": "790ca062ef54a9895dd5bd4b83bc445794ea2ebe08c7516314aa3b9ec30f9c97"
+    }
+  }
 }
