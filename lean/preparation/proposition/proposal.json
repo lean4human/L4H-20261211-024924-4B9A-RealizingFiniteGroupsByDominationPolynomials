@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite group $\\Gamma$, does there exist a finite simple graph $G$",
+      "id": "finite-group-and-simple-graph",
+      "lean_fragment": "∀ (Γ : Type) [Group Γ] [Finite Γ],\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ dominates $G$ if every vertex in $V(G)\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial of $G$ is $D(G,X)=\\sum_{S\\subseteq V(G),\\ S\\text{ dominates }G}X^{|S|}$, with its integer coefficients viewed in $\\mathbb{Q}$.",
+      "id": "domination-polynomial",
+      "lean_fragment": "let p : ℚ[X] := by\n        classical\n        let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n        exact ∑ S ∈ dominatingSets, (X : ℚ[X]) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,X)$?",
+      "id": "whole-polynomial-galois-isomorphism",
+      "lean_fragment": "exact ∑ S ∈ dominatingSets, (X : ℚ[X]) ^ S.card\n      Nonempty (p.Gal ≃* Γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph may be disconnected.",
+      "id": "unrestricted-connectivity",
+      "lean_fragment": "(G : SimpleGraph (Fin n)),\n      let p : ℚ[X] := by",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b119a4647028cdc75063f98a6fe480dd79f7429",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition ranges over arbitrary finite groups and uses a finite labelled graph for each proposed realization. It counts dominating sets by size and asks for a group isomorphism with the splitting field group of the full polynomial.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose the graph polynomial question and study its domination polynomial instance. They credit Saeid Alikhani and Yee-Hock Peng for the standard definition and acknowledge earlier counting polynomials by Arocha and Llano. Mohammad Reza Oboudi proposed the real-rootedness classification that the paper uses to obtain a conditional obstruction.",
+      "motivation": "A domination polynomial is constrained by the way a graph counts its dominating sets. The problem asks whether this constraint still allows every finite group to occur as the Galois group of a splitting field over the rationals.",
+      "statement": "For every finite group $\\Gamma$, does there exist a finite simple graph $G$ such that $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,X)$?",
+      "title": "The inverse Galois problem for domination polynomials"
+    },
+    "zh": {
+      "contribution": "形式命题量化任意有限群，并以有限标号图表达每次实现。它按大小计数支配集，再要求整个多项式的分裂域伽罗瓦群与所给有限群同构。",
+      "credit": "何塞·路易斯·科斯梅–阿尔瓦雷斯与阿德里安·森特诺提出固定图多项式的反伽罗瓦问题，并研究支配多项式的情形。他们将通行定义归于阿利哈尼与彭，也提到阿罗查和利亚诺较早的计数多项式。奥布迪提出了文中用于推导条件性障碍的全实根情形分类猜想。",
+      "motivation": "支配多项式的系数由图中各大小的支配集个数确定。原题询问，在这种计数约束下，每个有限群能否都成为有理数域上某个支配多项式分裂域的伽罗瓦群。",
+      "statement": "对每个有限群 $\\Gamma$，是否都存在有限简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是 $G$ 的整个支配多项式 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域。",
+      "title": "支配多项式的反伽罗瓦问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024924-4B9A-RealizingFiniteGroupsByDominationPolynomials",
+  "review_scope": {
+    "boundary_cases": "The trivial group is included. The single-vertex graph has domination polynomial equal to the indeterminate and realizes the trivial group. The allowed zero-vertex graph has constant polynomial one and gives the same group.",
+    "correspondence": {
+      "conclusion": "For each finite group, there is a graph whose full domination polynomial has a splitting field over the rationals whose Galois group is isomorphic to the given group. The proposition states the affirmative direction of the question.",
+      "correspondence": "Group and Finite encode the outer quantifier. SimpleGraph on Fin n encodes finite simple graphs up to relabelling. The powerset filter and weighted sum form the domination polynomial over the rationals. The final clause gives existence of a multiplicative equivalence.",
+      "definitions": "Section 4 counts the vertex subsets whose exterior vertices all have a neighbor inside. The exponent is the subset size and the coefficient at each degree is the corresponding count. Section 1 takes the automorphism group of the splitting field over the rationals.",
+      "hypotheses": "The universally given object is any finite group. The sought graph is finite and simple, with connectivity unrestricted. The paper's conditional use of Oboudi's conjecture is a separate result.",
+      "reviewer": "site-review-UyZMdZdgFKS0eZYKZ9zlCP4tlZV8x5cqsJrJKaPPCDc",
+      "scope": "The full polynomial problem is independently identifiable in the paper. The parity, connectedness, and separate irreducible factor questions have their own scopes. The classical inverse Galois problem and the chromatic polynomial instance provide context.",
+      "source_statement": "Section 1 on pages one to two asks whether every finite group is a Galois group of a prescribed graph polynomial. Page three and the discussion after Corollary 5.4 apply that question explicitly to domination polynomials."
+    },
+    "dependencies": "The target uses Mathlib finite sets, simple graphs, polynomials, splitting fields and multiplicative equivalences. The literature correspondence follows the opening of Sections 1 and 4. Oboudi's conjecture is used only in the source's conditional obstruction.",
+    "domains": "Finite groups may be transported to finite small types and graphs to finite sets of consecutive labels. The coefficient field is the rationals, and the splitting field is taken for the entire rational polynomial.",
+    "nonvacuity": "For every finite graph, the full vertex set is a dominating set, giving the unique top-degree term. The polynomial is monic, including the constant polynomial in the zero-vertex case. The Galois groups can vary with the graph.",
+    "preparer": "site-publication-8b119a4647028cdc75063f98a6fe480dd79f7429",
+    "reviewer": "site-review-UyZMdZdgFKS0eZYKZ9zlCP4tlZV8x5cqsJrJKaPPCDc",
+    "source_sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce",
+    "target_digest": "790ca062ef54a9895dd5bd4b83bc445794ea2ebe08c7516314aa3b9ec30f9c97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 1, the question for a prescribed graph polynomial across pages 1 and 2 and its application to domination polynomials on page 3. The opening of Section 4 on page 9 defines the polynomial. Section 5 on page 15 discusses the question explicitly.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno pose the inverse Galois question for a prescribed graph polynomial and study its domination-polynomial instance. They credit Alikhani and Peng for the standard definition of the domination polynomial and use Oboudi’s real-rootedness conjecture to derive a conditional obstruction.",
+    "revision": "8b119a4647028cdc75063f98a6fe480dd79f7429",
+    "sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce"
+  },
+  "source_digest": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce",
+  "sources": {
+    "README.md": {
+      "sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Γ : Type) [Group Γ] [Finite Γ],\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let p : ℚ[X] := by\n        classical\n        let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n        exact ∑ S ∈ dominatingSets, (X : ℚ[X]) ^ S.card\n      Nonempty (p.Gal ≃* Γ)\n",
+    "state": "preparing",
+    "target_digest": "790ca062ef54a9895dd5bd4b83bc445794ea2ebe08c7516314aa3b9ec30f9c97"
+  },
+  "target_id": "proposition"
+}
