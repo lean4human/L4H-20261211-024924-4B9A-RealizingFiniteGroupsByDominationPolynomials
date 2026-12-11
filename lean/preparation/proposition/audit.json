@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group is included, and the vertex count may be zero. If positive vertex count is desired, the one-vertex graph can serve in place of the empty graph for the trivial group.",
+      "clause": "finite-group-and-simple-graph",
+      "conclusion": "The graph witness is followed by the required isomorphism for that same chosen graph and the given group, preserving the order of the quantifiers.",
+      "definitions": "Group and Finite express a finite group. Every finite vertex set is equivalent to Fin n for its cardinality, and SimpleGraph gives symmetric, loopless adjacency.",
+      "dependencies": "The representation uses the standard Mathlib Group, Finite, Fin and SimpleGraph notions. Relabelling a finite graph preserves the counts by subset size.",
+      "hypotheses": "The input needs just a group structure and finiteness. Undirectedness and absence of loops belong to the type of the sought simple graph.",
+      "nonvacuity": "There are finite groups, including the trivial group. For each group the formula still demands a graph witness that satisfies the field-theoretic conclusion.",
+      "quantifiers": "The finite group is universal. Its underlying type and instances are chosen before the existential vertex count and simple graph, so each group can have its own graph.",
+      "scope_and_credit": "The quantifiers come from Cosme-Álvarez and Zenteno's Section 1 question and its domination polynomial instance. This clause ranges over all finite groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set always survives the filter. The empty subset dominates exactly when there are no vertices.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filter retains exactly the dominating subsets of the graph specified in the paper and README. These subsets are then used in the polynomial sum.",
+      "definitions": "A vertex in the subset satisfies the first disjunct. For each vertex outside it, the second disjunct requires an adjacent vertex belonging to the subset.",
+      "dependencies": "The powerset enumerates each finite subset once, and the classical decision procedure implements the filter without changing its mathematical predicate.",
+      "hypotheses": "The set and all graph vertices use the same finite vertex type. The adjacency relation is taken from the chosen simple graph.",
+      "nonvacuity": "Every finite graph has a dominating set because its whole vertex set qualifies. Vertices outside a proper subset are subject to the neighbor condition.",
+      "quantifiers": "The powerset ranges over all subsets. The predicate checks each vertex, and for each vertex outside the subset it requires a neighbor inside the subset.",
+      "scope_and_credit": "This is the domination definition on page nine of the Cosme-Álvarez and Zenteno paper. The paper attributes the standard polynomial definition to Alikhani and Peng.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set contributes the sole top-degree term. For the empty graph the sole contribution is the empty subset term, giving the constant polynomial one.",
+      "clause": "domination-polynomial",
+      "conclusion": "The local polynomial is the full domination polynomial over the rationals, including the power of the indeterminate that may be discarded when computing its splitting field.",
+      "definitions": "Grouping the monomials by their exponent gives the integer counts per degree in Section 4, embedded in the rational coefficient field used by Lean.",
+      "dependencies": "Mathlib finite sums, polynomial powers and finite set cardinality implement the counting formula. The target works directly over the rationals.",
+      "hypotheses": "The only graph requirements come from the finite vertex type and simple adjacency. Degrees below the least dominating set size have zero coefficient automatically.",
+      "nonvacuity": "For every graph the unique highest-degree term has coefficient one, so the polynomial is monic and nonzero throughout the domain.",
+      "quantifiers": "For each chosen graph, the finite sum includes every dominating subset exactly once, with a monomial determined by that subset's cardinality.",
+      "scope_and_credit": "Section 4 on page nine gives the size-counting definition. Its convention of omitting rational linear factors for field calculations leaves the splitting field unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a polynomial splitting entirely over the rationals, the automorphism group is trivial. Repeated roots do not change the splitting field used by the target.",
+      "clause": "whole-polynomial-galois-isomorphism",
+      "conclusion": "The group of the splitting field of the full polynomial is isomorphic to the given group. This is the positive proposition whose negation would follow from a counterexample group.",
+      "definitions": "The Galois group of the rational polynomial is the automorphism group over the rationals of its splitting field. The multiplicative equivalence is a group isomorphism.",
+      "dependencies": "Mathlib provides the splitting-field automorphism group and multiplicative equivalences. The polynomial's base ring fixes the required rational base field.",
+      "hypotheses": "The polynomial is the full domination polynomial of the selected graph, with rational coefficients. The target adds no input conditions on the group.",
+      "nonvacuity": "A one-vertex graph realizes the trivial group. For a nontrivial given group the isomorphism requires a splitting field with a nontrivial automorphism group.",
+      "quantifiers": "The isomorphism is required for every finite group after selecting its graph. Nonempty expresses the existence of an isomorphism as a proposition.",
+      "scope_and_credit": "The field convention is from Section 1. Proposition 6.3 concerns individual irreducible factors, and Corollary 5.4 gives an obstruction conditional on Oboudi's separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-vertex graph and finite graphs with isolated vertices are allowed by the type. Their dominating subsets satisfy the same neighbor predicate.",
+      "clause": "unrestricted-connectivity",
+      "conclusion": "A witness may use any finite simple graph whose whole domination polynomial has the required splitting-field group. Connected witnesses qualify as well.",
+      "definitions": "SimpleGraph records adjacency, symmetry and looplessness. Connectedness is a separate predicate on a graph and is absent from the existential requirements.",
+      "dependencies": "The Mathlib SimpleGraph constructor and the polynomial definition impose no connectivity requirement. The section on connected realizations supplies separate context.",
+      "hypotheses": "The opening question on pages one and two asks for a finite simple graph, with no connectedness hypothesis. Questions 2 and 3 discuss connectivity explicitly.",
+      "nonvacuity": "A connected single-vertex graph and disconnected graphs with several isolated vertices are all eligible graph objects before testing the required Galois group.",
+      "quantifiers": "The existential graph ranges over all simple graphs on the chosen finite vertex type. The ordinary graph type allows both connectivity cases.",
+      "scope_and_credit": "The unrestricted scope comes from the two authors' Section 1 question. Their Section 4 Question 2 and Section 5 Question 3 separately ask about connected realizations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4332c27db645f77103375f460c3e82dda24c0114fa34720651a88dbdbd10f312",
+  "repository": "lean4human/L4H-20261211-024924-4B9A-RealizingFiniteGroupsByDominationPolynomials",
+  "reviewer_operation": "site-review-UyZMdZdgFKS0eZYKZ9zlCP4tlZV8x5cqsJrJKaPPCDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen target is the affirmative formulation of the prescribed graph polynomial question on pages one to two, specialized to the domination polynomial as in the introduction on page three and the discussion after Corollary 5.4 on page fifteen. Section 1 fixes the splitting field over the rationals and the isomorphism requirement. Section 4 supplies the finite simple graph and the complete counting definition. The audited clauses cover the universal finite group, the existential graph, domination, the polynomial, the splitting-field group and unrestricted connectivity. The numbered parity and connectivity questions and the low-degree factor questions are distinct statements. The conditional result about Oboudi's conjecture contributes no hypothesis to the frozen proposition.",
+  "source_digest": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce",
+  "target_id": "proposition"
+}

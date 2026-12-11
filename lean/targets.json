@@ -24,6 +24,30 @@
           "value": "该问题询问整个支配多项式在有理数域上分裂所得的伽罗瓦群能否遍及所有有限群。若能证明某个有限群无法如此实现，即得到否定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group is included. The single-vertex graph has domination polynomial equal to the indeterminate and realizes the trivial group. The allowed zero-vertex graph has constant polynomial one and gives the same group.",
+        "correspondence": {
+          "conclusion": "For each finite group, there is a graph whose full domination polynomial has a splitting field over the rationals whose Galois group is isomorphic to the given group. The proposition states the affirmative direction of the question.",
+          "correspondence": "Group and Finite encode the outer quantifier. SimpleGraph on Fin n encodes finite simple graphs up to relabelling. The powerset filter and weighted sum form the domination polynomial over the rationals. The final clause gives existence of a multiplicative equivalence.",
+          "definitions": "Section 4 counts the vertex subsets whose exterior vertices all have a neighbor inside. The exponent is the subset size and the coefficient at each degree is the corresponding count. Section 1 takes the automorphism group of the splitting field over the rationals.",
+          "hypotheses": "The universally given object is any finite group. The sought graph is finite and simple, with connectivity unrestricted. The paper's conditional use of Oboudi's conjecture is a separate result.",
+          "reviewer": "site-review-UyZMdZdgFKS0eZYKZ9zlCP4tlZV8x5cqsJrJKaPPCDc",
+          "scope": "The full polynomial problem is independently identifiable in the paper. The parity, connectedness, and separate irreducible factor questions have their own scopes. The classical inverse Galois problem and the chromatic polynomial instance provide context.",
+          "source_statement": "Section 1 on pages one to two asks whether every finite group is a Galois group of a prescribed graph polynomial. Page three and the discussion after Corollary 5.4 apply that question explicitly to domination polynomials."
+        },
+        "dependencies": "The target uses Mathlib finite sets, simple graphs, polynomials, splitting fields and multiplicative equivalences. The literature correspondence follows the opening of Sections 1 and 4. Oboudi's conjecture is used only in the source's conditional obstruction.",
+        "domains": "Finite groups may be transported to finite small types and graphs to finite sets of consecutive labels. The coefficient field is the rationals, and the splitting field is taken for the entire rational polynomial.",
+        "evidence": {
+          "audit_sha256": "0aa6236221ff147e6e8e0035547ebcab9aa1f24182b404f948e88fc4923b7ed5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4332c27db645f77103375f460c3e82dda24c0114fa34720651a88dbdbd10f312"
+        },
+        "nonvacuity": "For every finite graph, the full vertex set is a dominating set, giving the unique top-degree term. The polynomial is monic, including the constant polynomial in the zero-vertex case. The Galois groups can vary with the graph.",
+        "preparer": "site-publication-8b119a4647028cdc75063f98a6fe480dd79f7429",
+        "reviewer": "site-review-UyZMdZdgFKS0eZYKZ9zlCP4tlZV8x5cqsJrJKaPPCDc",
+        "source_sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce",
+        "target_digest": "790ca062ef54a9895dd5bd4b83bc445794ea2ebe08c7516314aa3b9ec30f9c97"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "8b119a4647028cdc75063f98a6fe480dd79f7429",
         "sha256": "1c183907174da13dc0b1fd0c201fd56d0e7552667e9457b85b8665df438153ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "790ca062ef54a9895dd5bd4b83bc445794ea2ebe08c7516314aa3b9ec30f9c97"
     }
   }
